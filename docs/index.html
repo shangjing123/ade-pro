@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ADE Pro 是面向 macOS 的本地 AI 团队工作台。为各岗位选择模型和上下文，跟踪任务交接，在开发前审批，在浏览器里验收。">
+<meta name="theme-color" content="#e7f2f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta property="og:title" content="ADE Pro · AI 团队工作台">
+<meta property="og:description" content="在同一张工作台上分配任务、共享上下文、检查交付。">
+<meta property="og:image" content="https://shangjing123.github.io/ade-pro/assets/ade-pro-gui.png">
+<title>ADE Pro — AI 团队工作台</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+ <a class="brand" href="#top"><img src="assets/mark.svg" width="38" height="38" alt="">ADE Pro</a>
+ <nav aria-label="主导航"><a href="#product">工作台</a><a href="#demo">协同演示</a><a href="#install">本机安装</a></nav>
+ <a class="repo" href="https://github.com/shangjing123/ade-pro">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+<main id="top">
+ <section id="product" class="wrap hero">
+  <div class="intro">
+   <div class="overline"><i></i> ADE PRO 1.3 <b>/</b> macOS</div>
+   <h1>你的 AI 团队<br>一张工作台<span>。</span></h1>
+   <p>为产品、设计、开发和测试各选一个模型。把同一段项目背景交给团队，跟踪每次交接，在浏览器里验收成果。</p>
+   <div class="actions"><a class="button" href="#demo">体验协同流程 <span>↓</span></a><a class="text" href="#install">本机安装 <span>↗</span></a></div>
+  </div>
+  <div class="showcase">
+   <div class="switch" role="group" aria-label="查看工作台截图">
+    <button data-mode="gui" aria-pressed="true">手动模式</button><button data-mode="flow" aria-pressed="false">半自动协同</button>
+   </div>
+   <button id="zoom" aria-label="放大工作台截图"><img id="shot" alt="ADE Pro 手动模式示例，团队岗位、模型选择与周额度" src="assets/ade-pro-gui.png" width="1440" height="900" fetchpriority="high"></button>
+   <div class="caption"><span id="legend">01 / 02　手动分派与模型选择</span><button id="zoomText">放大查看 ⤢</button></div>
+  </div>
+ </section>
+ <section class="band">
+  <div class="wrap pillars">
+   <article><small>01 / MODELS</small><h2>按岗位切换模型</h2><p>产品经理梳理需求，前端编写页面。每个岗位都能独立选择模型和对话。</p></article>
+   <article><small>02 / CONTEXT</small><h2>按需共享上下文</h2><p>从已有对话摘取关键决定。先预览，再选择只给主 Agent 或同步给协作岗位。</p></article>
+   <article><small>03 / DELIVERY</small><h2>按版本验收</h2><p>方案批准后再开发。对支持的网页项目，查看浏览器实测、截图和源码包。</p></article>
+  </div>
+ </section>
+ <section class="wrap demo" id="demo">
+  <div>
+   <div class="overline"><i></i> INTERACTIVE DEMO</div>
+   <h2>从任务到交付</h2>
+   <p>用「制作产品官网」走一遍协同流程。你可以批准方案、查看岗位交接，也可以把任务退回修改。</p>
+   <p class="muted">网页只使用示例数据。操作仅在当前页面生效，不访问本机项目，不连接模型，刷新即可重置。</p>
+  </div>
+  <div class="simulator">
+   <div class="simHead"><b>新产品官网</b><button id="reset">↺　重置</button></div>
+   <div id="stages"></div>
+   <section aria-live="polite" id="detail"><h3 id="stageName"></h3><p id="explain"></p></section>
+   <div id="log" aria-label="示例交接记录"></div>
+   <div class="simActions"><button class="button" id="next">提交需求</button><button id="revise" hidden>退回修改</button></div>
+  </div>
+ </section>
+ <section id="install">
+  <div class="wrap get">
+   <div><div class="overline">QUICK START</div><h2>在 Mac 上运行</h2><p>需 Python 3.9 以上及 Xcode 命令行工具。实际派发需单独配置 Alma 与模型客户端。</p>
+    <a href="https://github.com/shangjing123/ade-pro#five-minute-installation">查看完整配置指南 ↗</a></div>
+   <div class="terminal">
+    <div><span>Terminal · macOS</span><button id="copy">复制命令</button></div>
+    <pre><code id="cmd">git clone https://github.com/shangjing123/ade-pro.git
+cd ade-pro
+python3 -IB app.py</code></pre>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="29" height="29" alt="">ADE Pro</a><a href="https://github.com/shangjing123/ade-pro/blob/main/PRIVACY.md">数据说明</a><a href="https://github.com/shangjing123/ade-pro/issues">问题反馈 ↗</a></footer>
+<dialog id="viewer" aria-label="工作台大图"><button id="close" aria-label="关闭大图">×</button><img id="big" alt="工作台示例大图"></dialog>
+</body></html>

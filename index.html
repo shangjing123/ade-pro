@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ima" content="__IMA_TOKEN__">
+<meta name="theme-color" content="#e6f1f6">
+<title>团队工作台 · ADE Pro</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/team.css">
+<link rel="stylesheet" href="/collab.css">
+<script src="/gemini_reader/usage.js" defer></script>
+<script src="/memory.js" defer></script>
+<script src="/pm.js" defer></script>
+<script src="/desk.js" defer></script>
+<script src="/collab.js" defer></script>
+</head>
+<body>
+<div id="shade"></div>
+<aside id="drawer" aria-label="工作台导航">
+  <div class="brand"><b aria-label="ADE Pro" title="ADE Pro · 1.3">ADE<span> Pro</span></b>
+    <button id="fold" aria-controls="drawer" data-icon="right"></button></div>
+  <nav>
+    <button data-icon="house" class="current" id="overview">团队总览</button>
+    <h4>我的团队</h4>
+    <button data-go="4" data-icon="compass">主 Agent</button>
+    <button data-go="5" data-icon="case">产品经理</button>
+    <button data-go="6" data-icon="paint">UI 设计师</button>
+    <button data-go="7" data-icon="screen">前端开发</button>
+    <button data-go="8" data-icon="server">后端开发</button>
+    <button data-go="9" data-icon="check">测试工程</button>
+    <button data-go="10" data-icon="book">知识库</button>
+    <button id="memoryHome" data-icon="memory">记忆中心</button>
+    <h4>独立模块</h4>
+    <button data-go="0" data-icon="flag">立项文档</button>
+    <button data-go="1" data-icon="layers">模型选型</button>
+    <button data-go="2" data-icon="file">产品实现 PRD</button>
+    <button data-go="3" data-icon="chart">Agent 评测</button>
+    <button id="visual" data-icon="eye">视觉审校</button>
+  </nav>
+  <div class="foot"><button id="settings" data-icon="gear">设置</button></div>
+</aside>
+<main>
+  <header>
+   <div class="banner">
+    <div class="heading">
+     <button id="unfold" title="打开抽屉" aria-label="打开抽屉" aria-controls="drawer" data-icon="menu"></button>
+     <h1>团队工作台</h1>
+    </div>
+    <div class="modeBar" role="group" aria-label="工作模式">
+     <button id="manualMode" aria-pressed="true">手动模式</button>
+     <button id="teamMode" aria-pressed="false">半自动协同<span id="teamBadge" hidden></span></button>
+    </div>
+    <div class="utilities">
+     <span id="today" data-icon="calendar"></span>
+     <div id="link" role="status">正在连接 Alma</div>
+     <button data-manage data-icon="folder" aria-label="项目管理" title="项目管理"></button>
+     <button id="memoryQuick" data-icon="memory" aria-label="记忆中心" title="记忆中心"></button>
+    </div>
+   </div>
+  </header>
+  <div class="work">
+   <div id="warning" role="alert" hidden></div>
+   <div class="workspace">
+    <section class="metrics" aria-label="工作台概览">
+     <button type="button" data-manage><span data-icon="folder"></span><b id="numProjects">—</b>我的项目</button>
+     <button type="button" id="openRoster"><span data-icon="people"></span><b id="numPeople">—</b>团队岗位</button>
+     <button type="button" id="openCatalog"><span data-icon="box"></span><b id="numModels">—</b>模型档位</button>
+     <button type="button" id="openRuns"><span data-icon="stack"></span><b id="numRuns">—</b>协同任务</button>
+    </section>
+    <div class="insights">
+      <section id="quota" class="paper" aria-label="本周剩余额度，按下次重置时间由近到远排列">
+    <div class="quota-head">
+     <h2>模型周额度</h2>
+     <div id="sync" role="status"><i aria-hidden="true"></i><span>正在连接</span></div>
+    </div>
+    <div id="quotaRows"></div>
+    <span id="liveModels" role="status" aria-atomic="true"></span>
+   </section>
+    <section id="timeline" class="paper" aria-label="本轮协同活动">
+      <div class="chart-head"><h2>协同活动</h2><button id="openEvents" data-icon="launch" title="查看沟通与交接" aria-label="查看沟通与交接"></button></div>
+      <div id="chart"></div>
+    </section>
+    </div>
+    <span id="flowLive" role="status" aria-live="polite"></span>
+    <section id="flowHome" aria-label="半自动协同" hidden></section>
+    <section id="crew" class="paper" aria-label="岗位与对话"></section>
+   </div>
+   <div class="side">
+    <section class="progress paper" aria-label="开发总进度">
+     <button class="projectName" data-manage title="管理项目"><b id="task"></b><span data-icon="edit"></span></button>
+     <div id="meter"></div>
+     <button id="progressAction" type="button">管理进度</button>
+    </section>
+    <section id="tools">
+     <h2>常用工具</h2>
+     <button data-go="0" data-icon="flag">立项文档</button>
+     <button data-go="1" data-icon="layers">模型选型</button>
+     <button data-go="2" data-icon="file">产品实现 PRD</button>
+     <button data-go="3" data-icon="chart">Agent 评测</button>
+     <button id="reviewQuick" data-icon="eye">视觉审校</button>
+    </section>
+    <section class="paper compose" id="mainbox" aria-label="向主 Agent 下达任务"></section>
+   </div>
+  </div>
+</main>
+<div id="pmHost" hidden></div>
+<dialog id="modal" aria-labelledby="modTitle"><div id="contents"></div></dialog>
+<dialog id="modelMenu" aria-label="选择 AI 产品和模型"></dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle"><div id="confirmBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

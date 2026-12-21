@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "ADE Gemini 对话连接",
+  "description": "打开 Gemini 用量页时同步匹配账号的每周限额。选择对话时读取标题及点选的对话文字。数据仅传给本机 ADE Pro。",
+  "version": "1.1.0",
+  "minimum_chrome_version": "120",
+  "permissions": ["scripting", "alarms"],
+  "host_permissions": ["https://gemini.google.com/*", "http://127.0.0.1/*"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_title": "在 Chrome 打开 Gemini 并连接 ADE Pro"}
+}
